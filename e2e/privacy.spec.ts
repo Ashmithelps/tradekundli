@@ -240,7 +240,7 @@ test("every synthetic fixture (good, bad, wrong format) sends no trade data", as
   for (const f of files) {
     await page.goto("/");
     await page.setInputFiles('input[type="file"]', join(FIXTURES, f));
-    await expect(page.getByTestId("report").or(page.getByRole("alert"))).toBeVisible({
+    await expect(page.getByTestId("report").or(page.getByTestId("problem"))).toBeVisible({
       timeout: 30_000,
     });
     await page.waitForTimeout(800);

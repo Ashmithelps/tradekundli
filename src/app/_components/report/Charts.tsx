@@ -17,27 +17,7 @@ import { useI18n } from "@/i18n";
 import { DEFAULT_LEAK_CONFIG } from "@/lib/leaks";
 import { formatInrCompact, formatSignedInr } from "@/lib/money";
 import type { KundliReport } from "@/lib/report";
-
-const MONO = "var(--font-mono)";
-const TICK = { fill: "var(--muted)", fontSize: 12, fontFamily: MONO };
-/** Plain tooltip: paper background, 1px ink border, no radius, no shadow. */
-const TOOLTIP = {
-  contentStyle: {
-    background: "var(--paper)",
-    border: "1px solid var(--ink)",
-    borderRadius: 0,
-    boxShadow: "none",
-    color: "var(--ink)",
-    fontSize: 13,
-    fontFamily: MONO,
-    padding: "6px 10px",
-  },
-  wrapperStyle: { boxShadow: "none", outline: "none" },
-  labelStyle: { color: "var(--muted)" },
-  itemStyle: { color: "var(--ink)", padding: 0 },
-  cursor: { fill: "var(--track)", stroke: "var(--rule)" },
-  isAnimationActive: false,
-};
+import { TICK, TOOLTIP } from "./chartStyle";
 
 /** 12-column row: title and note on the left 4 columns, the chart on the right 8. */
 function ChartRow({

@@ -86,12 +86,12 @@ export function KundliApp() {
 
       {state.status === "done" && !state.result.ok && (
         <div className="flex flex-col gap-10 pt-12 sm:pt-16">
-          <div role="alert" className="flex flex-col gap-4">
+          <div role="alert" data-testid="problem" className="flex flex-col gap-4">
             {state.result.fileName && (
               <p className="font-mono text-xs text-muted">{state.result.fileName}</p>
             )}
             <h1 className="title-section">{t.problems.title}</h1>
-            <p className="max-w-2xl border-l-2 border-loss pl-4 text-lg">
+            <p className="max-w-2xl border-l-2 border-ink pl-4 text-lg">
               {t.problems[state.result.problem]}
             </p>
             <button type="button" onClick={reset} className={`${btn.solid} self-start`}>

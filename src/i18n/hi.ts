@@ -54,6 +54,9 @@ export const hi = {
       `${amount} ${n} ${n === 1 ? "aadat" : "aadaton"} mein gaya, sabse zyada {a} aur {b} mein.`,
     leadOne: (amount: string, n: number) =>
       `${amount} ${n} ${n === 1 ? "aadat" : "aadaton"} mein gaya, sabse zyada {a} mein.`,
+    profitClean: (pct: number) =>
+      `Profit wala period. Charges ne aapke gross profit ka ${pct}% le liya.`,
+    profitLeak: (amount: string) => `Profit mein ho, lekin {a} ne ${amount} kha liye.`,
     topLeaksTwo: "Sabse zyada nuksaan {a} aur {b} se hua.",
     topLeaksOne: "Sabse zyada nuksaan {a} se hua.",
     scoreExplain:
@@ -179,6 +182,113 @@ export const hi = {
     file: "File",
   },
 
+  breakeven: {
+    heading: "Break-even meter",
+    below: (need: number, have: number) =>
+      `Break-even ke liye ${need}% jeet chahiye. Aapki ${have}% hai.`,
+    above: (pts: number, need: number, have: number) =>
+      `Aap break-even se ${pts} points upar ho: chahiye ${need}% jeet, aapki ${have}% hai.`,
+    at: (pct: number) =>
+      `Aap bilkul break-even pe ho: chahiye ${pct}% jeet, aapki bhi ${pct}% hai.`,
+    belowTag: (pts: number) => `${pts} points neeche`,
+    aboveTag: (pts: number) => `${pts} points upar`,
+    atTag: "break-even pe",
+    needed: (p: number) => `Chahiye ${p}%`,
+    you: (p: number) => `Aap ${p}%`,
+    scaleLabel: (need: number, have: number, rel: string) =>
+      `Win rate scale 0 se 100% tak. Chahiye ${need}%, aapki ${have}%: ${rel}.`,
+    averages: (win: string, loss: string, payoff: string) =>
+      `Average jeet ${win} vs average haar ${loss} (payoff ${payoff})`,
+    needWin: (amount: string) =>
+      `Aapke abhi ke win rate pe, average jeet ${amount} honi chahiye thi.`,
+    basisLabel: "P&L basis",
+    net: "Net",
+    gross: "Gross",
+    basisNote: { net: "Charges ke baad.", gross: "Charges se pehle." },
+    lowConfidence: "Thoda aur data chahiye (need 20+ closed trades)",
+    noWins: "Abhi tak koi jeet wala trade nahi, isliye break-even win rate nahi ban sakta.",
+    noLosses: "Koi loss wala trade nahi: har closed trade mein paisa bana.",
+    empty: "Abhi koi profit ya loss wala closed trade nahi hai.",
+    scratches: (n: number) => `${n} trades bilkul ₹0 pe band hue, unhe gina nahi.`,
+  },
+
+  tilt: {
+    heading: "Tilt meter",
+    levels: {
+      steady: "Steady",
+      some: "Thoda tilt",
+      high: "High tilt",
+      not_enough_data: "Data kam hai",
+    },
+    answer: (ratio: string, gap: string) =>
+      `Loss ke baad aap ${ratio}× bada trade lete ho, aur ${gap} mein wapas aa jaate ho.`,
+    steady: "Loss ke baad bhi aap steady rehte ho.",
+    minutes: (n: number) => `${n} minute`,
+    notEnough: (after: number, base: number, min: number) =>
+      `Abhi kehna mushkil hai: ${after} trades loss ke turant baad the aur ${base} normal. Dono mein kam se kam ${min} chahiye.`,
+    normal: "Normal trade",
+    afterLoss: "Loss ke baad",
+    barValue: (amount: string, n: number) => `${amount} median · ${n} trades`,
+    barsAria: (normal: string, after: string) =>
+      `Median trade size: normal ${normal}, loss ke baad ${after}`,
+    sizeNote: "Size = trade kholne mein diya premium (sirf options).",
+    timeTitle: "Agla trade kitni der mein",
+    winTitle: "Win rate",
+    vs: (after: string, normal: string) => `loss ke baad ${after}, normal ${normal}`,
+    netTitle: "Loss ke baad wale trades ka net P&L",
+    none: "—",
+    showExamples: "Examples dekho",
+    hideExamples: "Examples chhupao",
+    exampleSize: (size: string, ratio: string) => `${size} · normal ka ${ratio}×`,
+    samePattern: (n: number) => `Leak #${n} wala hi pattern`,
+    futures: (n: number) =>
+      `${n} futures trades size comparison mein nahi gine: lot size pata nahi, aur future ki value option premium se compare nahi hoti.`,
+  },
+
+  whatIf: {
+    heading: "Agar rules hote toh?",
+    subheading:
+      "Rule on karo aur dekho aapke apne trades se kya banta. Hum sirf aapke liye gaye trades hatate hain; koi naya trade nahi banate, market data use nahi hota.",
+    rulesLabel: "Rules",
+    rules: {
+      dailyLossCapPaise: { pre: "Din ka loss ₹", post: "ho jaaye toh us din band" },
+      maxTradesPerDay: { pre: "Din mein max", post: "trades" },
+      noNewTradesAfter: { pre: "Iske baad naya trade nahi:", post: "" },
+      minOptionPremiumPaise: { pre: "₹", post: "se saste option mat khareedo" },
+      skipExpiryDayLongOptions: { pre: "Expiry wale din us option ko mat khareedo", post: "" },
+      cooldownAfterLossMin: { pre: "Loss wale trade ke baad", post: "min ruko" },
+    },
+    ruleNames: {
+      dailyLossCapPaise: "Daily loss limit",
+      maxTradesPerDay: "Din mein max trades",
+      noNewTradesAfter: "Time ke baad trade nahi",
+      minOptionPremiumPaise: "Minimum option premium",
+      skipExpiryDayLongOptions: "Expiry din option buy nahi",
+      cooldownAfterLossMin: "Loss ke baad break",
+    },
+    invalid: "Sahi value daalo; tab tak ye rule band hai.",
+    invalidTime: "09:15 se 15:30 ke beech ka time daalo; tab tak ye rule band hai.",
+    suggested: "Suggested rules lagao",
+    noSuggestions: "Koi suggested rule nahi: jin leaks ke liye ye hain, wo nahi mile.",
+    reset: "Reset",
+    actual: "Asli",
+    withRules: "Rules ke saath",
+    off: "Koi rule on karo, phir aapke trades usse dobara chalenge.",
+    same: "Result same hai: in rules se aapka koi trade nahi hatta.",
+    more: (amount: string) => `Aap ${amount} zyada bacha lete.`,
+    less: (amount: string) => `Aap ${amount} kam pe khatam karte. In rules se nuksaan hota.`,
+    kept: "Trades rakhe",
+    skipped: "hataye",
+    winRate: "Win rate",
+    drawdown: "Max drawdown",
+    chartLabel: "Chalta hua net P&L, asli vs rules ke saath",
+    honesty:
+      "Results dekhne ke baad chune gaye rules hamesha acche dikhte hain. Agle mahine inhe test karo.",
+    showSkipped: (n: number) => `Kaunse trades hate? (${n})`,
+    hideSkipped: "Hate hue trades chhupao",
+    groupTotal: (n: number, amount: string) => `${n} trades · net ${amount}`,
+  },
+
   footer: {
     privacy:
       "Aapke trades aapke phone/laptop se bahar nahi jaate. Koi server nahi, koi login nahi.",
@@ -228,6 +338,10 @@ export const hi = {
       `${pct}% trades mein ${n} ${n === 1 ? "galat aadat" : "galat aadatein"} dikhi.`,
     punchClean: "Koi badi galat aadat nahi. Discipline zabardast!",
     punchFew: (n: number) => `Abhi sirf ${n} round trips. Poori kundli jald hi!`,
+    breakeven: (need: number, have: number) => `Chahiye ${need}% · Hai ${have}%`,
+    breakevenLabel: "Break-even",
+    tilt: (level: string) => `Tilt: ${level}`,
+    tiltLevels: { steady: "Steady", some: "Thoda", high: "High" },
     lowConfidence: "kam data",
     badges: {
       leak: {

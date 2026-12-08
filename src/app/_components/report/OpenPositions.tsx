@@ -29,7 +29,7 @@ export function OpenPositions({ report }: { report: KundliReport }) {
               <span className="block text-[13px] text-muted">{t.open.avgEntry}</span>
               <span className="font-mono text-sm">{formatInr(p.avgEntryPaise)}</span>
               {p.pastExpiry && (
-                <span className="ml-2 text-[13px] text-loss">{t.open.pastExpiry}</span>
+                <span className="ml-2 text-[13px] font-medium">{t.open.pastExpiry}</span>
               )}
             </span>
           </li>

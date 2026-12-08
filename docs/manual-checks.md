@@ -21,15 +21,15 @@ Collected per milestone instead of being checked one by one.
 - On a phone (Android Chrome / iOS Safari), Share opens the share sheet with the image attached; on desktop Firefox it downloads instead.
 - Switch to English: the card text changes.
 - Read the 8 PNGs in `docs/cards/`: are the badge names and wording right?
-- Replace the placeholder site URL in `src/lib/site.ts`.
+- Set `NEXT_PUBLIC_SITE_URL` (the share card shows its host).
 
 ## M7: launch readiness
 
 - Check that the Zerodha Console steps on /how-to-download match the current Console UI (menu names, where the CSV button is).
 - Read /privacy and /disclaimer in both languages. Is the legal wording OK with you? (Not reviewed by a lawyer.)
-- Decide the domain, set `SITE_URL` in `src/lib/site.ts`, and set `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` in Cloudflare if you want analytics.
+- Decide the domain and set `NEXT_PUBLIC_SITE_URL` in Vercel (Production env); set `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` there too if you want analytics. Redeploy after changing either.
 - Plausible dashboard: add the custom events as goals (full list in `docs/beta-metrics.md`); pageviews arrive as normal `pageview` events, with no trade data.
-- After deploy: share the URL in WhatsApp/X/LinkedIn and check the preview image; check `/robots.txt` and `/sitemap.xml`; check the response headers from `_headers`.
+- After deploy: share the URL in WhatsApp/X/LinkedIn and check the preview image; check `/robots.txt` and `/sitemap.xml`; check the response headers from `vercel.json` (e.g. `curl -I https://<domain>/` and `curl -I https://<domain>/_next/static/<any file>`).
 - On a real phone: "Demo dekho" works; the browser console shows no CSP errors.
 
 ## M8: beta feedback
@@ -46,3 +46,27 @@ Collected per milestone instead of being checked one by one.
 - Keyboard only: every button and link shows the 2px black focus ring.
 - Look at the 8 new cards in `docs/cards/` and the new landing preview `public/demo/card-preview.jpg`.
 - `src/app/opengraph-image.png`, `twitter-image.png` and `apple-icon.png` are still the old dark design (images, so the colour grep can't see them). Decide whether to redo them.
+
+## M11: What-if rules
+
+- Decide the 14:00 test value (see the comment in `src/lib/whatif/whatif.test.ts`): the spec's +₹18,661.50 is per planted lot; the app's round trips give +₹5,739.50.
+- Look at `docs/screens/ledger/whatif-suggested-375.png` and `-1440.png`.
+- Upload demo_month.csv: type in a rule box and check the result updates shortly after you stop typing; a bad value (e.g. time 16:00) shows the error and the rule is ignored.
+- Turn on a rule that makes things worse (e.g. max 1 trade a day on a profitable file) and check the red "would have cost you money" sentence.
+- Read the Hinglish rule labels and the honesty note.
+
+## M12: Break-even meter
+
+- Decide the 02_expiry_gambler test values together with the M11 question: spec numbers (44 losses, avg ₹3,453.57, break-even 53.8%) are per planted lot; the app's round trips give 38 losses, avg ₹3,998.87, win rate 44.9%, break-even 57.4%.
+- Look at `docs/screens/ledger/breakeven-375.png` and `-1440.png`; toggle Net/Gross on the demo file.
+- Upload `nifty_intraday_simple.csv` (3 trips): the meter is greyed with the "Thoda aur data chahiye" note.
+- Card PNGs in `docs/cards/` now have the "Break-even · Needs X% · Has Y%" line (hidden when fewer than 20 decided trips).
+
+## M13: Tilt meter
+
+- Look at `docs/screens/ledger/tilt-375.png` and `-1440.png` (demo file: "Thoda tilt", 1.3×, links to leak #3).
+- Upload `fixtures/synthetic/01_revenge_trader.csv`: expect "High tilt", about 1.7×.
+- Upload `03_disciplined_trader.csv`: greyed block with the "not enough data" reason.
+- Click "Leak #N wala hi pattern": it should scroll to the revenge leak row.
+- Futures size: the app has no lot-size table, so futures are always left out of the size comparison (footnote shown when a file has futures). Decide if you want a dated lot-size table later.
+- Share cards in `docs/cards/` now show "Tilt: …" next to the break-even line.

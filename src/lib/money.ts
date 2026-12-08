@@ -32,6 +32,12 @@ export function formatInr(paise: number): string {
   return `${sign}₹${groupIndian(String(rupees))}.${String(rest).padStart(2, "0")}`;
 }
 
+/** Whole rupees, rounded half away from zero: 297_049 -> "₹2,970"; −34_535 -> "−₹345". */
+export function formatInrWhole(paise: number): string {
+  const sign = paise < 0 ? -1 : 1;
+  return formatInr(sign * Math.round(Math.abs(paise) / 100) * 100).replace(/\.00$/, "");
+}
+
 /** Like formatInr but always signed: +₹1,087.50 / −₹2,662.50 / ₹0.00. Uses a real minus sign. */
 export function formatSignedInr(paise: number): string {
   if (paise === 0) return formatInr(0);
@@ -50,4 +56,11 @@ export function formatInrCompact(paise: number): string {
   if (r >= 1e5) return fmt(r / 1e5, "L");
   if (r >= 1e3) return fmt(r / 1e3, "K");
   return `${sign}₹${Math.round(r)}`;
+}
+
+export type MoneyTone = "profit" | "loss" | "neutral";
+
+/** Colour of a signed amount: profit above zero, loss below, neutral at exactly zero. */
+export function moneyTone(paise: number): MoneyTone {
+  return paise > 0 ? "profit" : paise < 0 ? "loss" : "neutral";
 }

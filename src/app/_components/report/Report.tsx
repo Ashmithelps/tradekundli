@@ -10,7 +10,10 @@ import type { KundliReport } from "@/lib/report";
 import type { ParseError } from "@/lib/types";
 import { ShareCard } from "../card/ShareCard";
 import { BetaFeedback } from "../beta/BetaFeedback";
+import { SignedText } from "../ui";
+import { BreakevenMeter } from "./BreakevenMeter";
 import { Hero } from "./Hero";
+import { TiltMeter } from "./TiltMeter";
 import { IssuesList } from "./IssuesList";
 import { LeakList } from "./LeakList";
 import { Notes } from "./Notes";
@@ -18,6 +21,7 @@ import { OpenPositions } from "./OpenPositions";
 import { StatsGrid } from "./StatsGrid";
 import { TripsTable } from "./TripsTable";
 import { TrueCost } from "./TrueCost";
+import { WhatIf } from "./WhatIf";
 
 // Recharts is the biggest dependency; load it separately.
 const Charts = dynamic(() => import("./Charts").then((m) => m.Charts), {
@@ -61,7 +65,10 @@ export function Report({
         {t.meta.appName}: {fileName}
       </h1>
       <Hero report={report} />
+      <BreakevenMeter report={report} />
+      <TiltMeter report={report} />
       <LeakList report={report} />
+      <WhatIf report={report} />
       <Charts report={report} />
       <StatsGrid report={report} />
       <TrueCost report={report} />
@@ -88,7 +95,12 @@ function WorkingLine({ report }: { report: KundliReport }) {
       <p>
         <span className="eyebrow mr-3">{t.footer.working}</span>
         {best ? (
-          t.footer.workingSlot(formatSlot12h(best.label), formatSignedInr(best.netPnlPaise))
+          <SignedText
+            text={t.footer.workingSlot(
+              formatSlot12h(best.label),
+              formatSignedInr(best.netPnlPaise),
+            )}
+          />
         ) : (
           <span className="text-muted">{t.footer.workingNone}</span>
         )}

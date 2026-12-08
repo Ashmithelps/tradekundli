@@ -44,11 +44,7 @@ export function TrueCost({ report }: { report: KundliReport }) {
       </p>
       <div className="flex flex-col border-t border-ink pt-0 sm:flex-row sm:pt-6">
         {step(t.trueCost.gross, <Amount paise={grossPnlPaise} />)}
-        {step(
-          t.trueCost.charges,
-          <span className="text-loss">−{formatInr(totalChargesPaise)}</span>,
-          "−",
-        )}
+        {step(t.trueCost.charges, <Amount paise={-totalChargesPaise} />, "−")}
         {step(t.trueCost.net, <Amount paise={netPnlPaise} />, "=")}
       </div>
 

@@ -3,7 +3,7 @@
 import type { Ref } from "react";
 import type { Dict } from "@/i18n";
 import { CARD_SIZES, type CardBadge, type CardData, type CardSize } from "@/lib/card";
-import { formatInr } from "@/lib/money";
+import { formatInr, moneyTone, type MoneyTone } from "@/lib/money";
 import { SITE_HOST } from "@/lib/site";
 
 // Fixed-pixel layout (the PNG is exactly 1080 wide), so inline styles, not responsive classes.
@@ -18,6 +18,8 @@ const C = {
   loss: "#b42318",
   profit: "#0a7d4f",
 };
+/** Colour means the sign of money only. */
+const TONE: Record<MoneyTone, string> = { profit: C.profit, loss: C.loss, neutral: C.ink };
 const SANS = "var(--font-instrument), ui-sans-serif, system-ui, sans-serif";
 const MONO = "var(--font-jetbrains), ui-monospace, monospace";
 const NUM = { fontVariantNumeric: "tabular-nums" } as const;
@@ -62,6 +64,7 @@ function HeroNumber({ t, data, story }: { t: Dict; data: CardData; story: boolea
           style={{
             ...NUM,
             fontSize,
+            color: TONE[moneyTone(net)],
             lineHeight: 0.95,
             fontWeight: 500,
             letterSpacing: "-0.045em",
@@ -103,26 +106,45 @@ function Stats({ t, data }: { t: Dict; data: CardData }) {
   if (data.netPnlPaise !== null)
     items.push([t.card.score, data.score === null ? "—" : `${data.score}/100`]);
   return (
-    <div style={{ display: "flex", borderTop: `2px solid ${C.ink}` }}>
-      {items.map(([label, value], i) => (
-        <div
-          key={label}
-          style={{
-            flex: 1,
-            display: "flex",
-            flexDirection: "column",
-            gap: 10,
-            padding: "26px 0 0",
-            paddingLeft: i === 0 ? 0 : 32,
-            borderLeft: i === 0 ? "none" : `2px solid ${C.rule}`,
-          }}
-        >
-          <span style={{ fontSize: 28, color: C.muted }}>{label}</span>
-          <span style={{ ...NUM, fontSize: 64, fontWeight: 500, letterSpacing: "-0.02em" }}>
-            {value}
-          </span>
-        </div>
-      ))}
+    <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+      <div style={{ display: "flex", borderTop: `2px solid ${C.ink}` }}>
+        {items.map(([label, value], i) => (
+          <div
+            key={label}
+            style={{
+              flex: 1,
+              display: "flex",
+              flexDirection: "column",
+              gap: 10,
+              padding: "26px 0 0",
+              paddingLeft: i === 0 ? 0 : 32,
+              borderLeft: i === 0 ? "none" : `2px solid ${C.rule}`,
+            }}
+          >
+            <span style={{ fontSize: 28, color: C.muted }}>{label}</span>
+            <span style={{ ...NUM, fontSize: 64, fontWeight: 500, letterSpacing: "-0.02em" }}>
+              {value}
+            </span>
+          </div>
+        ))}
+      </div>
+      {(data.breakeven || data.tilt) && (
+        <span style={{ display: "flex", gap: 36, fontSize: 30, color: C.muted }}>
+          {data.breakeven && (
+            <span>
+              {t.card.breakevenLabel} ·{" "}
+              <span style={{ ...NUM, color: C.ink, fontWeight: 500 }}>
+                {t.card.breakeven(data.breakeven.needPct, data.breakeven.havePct)}
+              </span>
+            </span>
+          )}
+          {data.tilt && (
+            <span style={{ color: data.tilt === "steady" ? C.muted : C.ink, fontWeight: 500 }}>
+              {t.card.tilt(t.card.tiltLevels[data.tilt])}
+            </span>
+          )}
+        </span>
+      )}
     </div>
   );
 }
@@ -166,7 +188,7 @@ function Rows({ t, data, story }: { t: Dict; data: CardData; story: boolean }) {
               flex: 1,
               fontSize: 44,
               fontWeight: 500,
-              color: b.kind === "clean" ? C.profit : C.ink,
+              color: C.ink,
               whiteSpace: "nowrap",
               overflow: "hidden",
               textOverflow: "ellipsis",
@@ -181,7 +203,7 @@ function Rows({ t, data, story }: { t: Dict; data: CardData; story: boolean }) {
             )}
           </span>
           {b.kind === "leak" && b.impactPaise !== null && (
-            <span style={{ ...NUM, fontFamily: MONO, fontSize: 40, color: C.loss }}>
+            <span style={{ ...NUM, fontFamily: MONO, fontSize: 40, color: TONE.loss }}>
               −{rupees(b.impactPaise)}
             </span>
           )}

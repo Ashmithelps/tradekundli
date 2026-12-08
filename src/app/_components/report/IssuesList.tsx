@@ -17,7 +17,7 @@ export function IssuesList({ issues }: { issues: ParseError[] }) {
         {issues.map((i, k) => (
           <li
             key={k}
-            className={`border-b border-rule py-1.5 ${i.severity === "error" ? "text-loss" : "text-muted"}`}
+            className={`border-b border-rule py-1.5 ${i.severity === "error" ? "text-ink" : "text-muted"}`}
           >
             {i.row > 0 ? t.notes.row(i.row) : t.notes.file} · {i.severity === "error" ? "✕" : "!"}{" "}
             {i.message}

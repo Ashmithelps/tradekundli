@@ -21,41 +21,50 @@ pnpm test:e2e       # builds with analytics ON into out-e2e/ and runs the Playwr
 Other scripts: `pnpm screens` (report screenshots), `pnpm cards` (sample share cards),
 `pnpm lighthouse` (writes docs/lighthouse.html), `pnpm demo-fixture`.
 
-## Deploy (Cloudflare Pages)
+## Deploy (Vercel)
 
-The site is plain static files in `out/`. No Functions, no server.
+The site is a static export (`output: "export"` in `next.config.ts`): plain files in `out/`, no
+serverless functions, no server.
 
 **Dashboard (Git integration)**
 
-1. Cloudflare dashboard → Workers & Pages → Create → Pages → connect this repo.
-2. Build settings:
-   - Framework preset: None
-   - Build command: `pnpm build`
-   - Build output directory: `out`
-3. Environment variables (Production):
-   - `NODE_VERSION` = `24` (also pinned in `.node-version`)
+1. Vercel dashboard → Add New → Project → import this repo.
+2. Build settings (Vercel detects Next.js and pnpm from `pnpm-lock.yaml`):
+   - Framework preset: Next.js
+   - Build command: `pnpm build` (runs `next build` and then the CSP post-build step)
+   - Output directory: leave the default; with `output: "export"` Vercel serves `out/`
+   - Node.js version: 24.x (Project Settings → Build and Deployment; also pinned in `.node-version`)
+3. Environment variables (Production, and Preview if you want them there too). They are read at
+   build time and baked into the static files, so redeploy after changing them:
+   - `NEXT_PUBLIC_SITE_URL` = the public address, e.g. `https://tradekundli.in` (used for
+     canonical URLs, Open Graph, sitemap, robots.txt and the share card). Without it the build
+     falls back to `http://localhost:3000`, so always set it for production.
    - `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` = your site domain, only if you want analytics
    - `NEXT_PUBLIC_PLAUSIBLE_HOST` = only for self-hosted Plausible
    - `NEXT_PUBLIC_FEEDBACK_ENDPOINT` = Formspree form URL (`https://formspree.io/f/…`), only if
      you want the beta feedback and "send me updates" forms
-4. Add your custom domain, then update `SITE_URL` in `src/lib/site.ts` (used for canonical
-   URLs, Open Graph, sitemap and the share card) and redeploy.
+4. Add your custom domain under Project → Settings → Domains, set `NEXT_PUBLIC_SITE_URL` to it
+   and redeploy.
 
-**CLI (direct upload)**
+**CLI**
 
 ```bash
-pnpm build
-npx wrangler pages deploy out --project-name tradekundli
+npx vercel          # preview deployment
+npx vercel --prod   # production
 ```
 
-`wrangler.toml` sets `pages_build_output_dir = "out"`. `public/_headers` adds security headers
-(frame-ancestors, nosniff, referrer and permissions policy) and long caching for
-`/_next/static/*`.
+**Headers.** `vercel.json` adds the security headers to every path (`/(.*)`):
+`Content-Security-Policy: frame-ancestors 'none'`, `X-Frame-Options`, `X-Content-Type-Options`,
+`Referrer-Policy`, `Permissions-Policy` and `Cross-Origin-Opener-Policy`. A second rule gives
+`/_next/static/*` (content-hashed files) a one-year immutable `Cache-Control`; HTML is not cached
+that way.
 
 **Content-Security-Policy.** `pnpm build` runs `scripts/postbuild-csp.ts`, which hashes every
 inline script and writes a `<meta http-equiv="Content-Security-Policy">` into each HTML file.
 `connect-src` is `'self'` plus the Plausible host only when `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` is
-set, and the Formspree origin when `NEXT_PUBLIC_FEEDBACK_ENDPOINT` is set. The env vars are read at build time, so change them and rebuild. Don't deploy
+set, and the Formspree origin when `NEXT_PUBLIC_FEEDBACK_ENDPOINT` is set. The env vars are read
+at build time, so change them and redeploy. The header CSP in `vercel.json` only adds
+`frame-ancestors` (which a meta tag can't set); browsers enforce both. Don't deploy
 `out-e2e/`: that build has a test analytics domain.
 
 **Before each release:** `pnpm lint && pnpm test && pnpm test:e2e && pnpm build`.

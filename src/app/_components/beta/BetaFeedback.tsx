@@ -47,7 +47,7 @@ function FeedbackForm({ leakIds }: { leakIds: string[] }) {
 
   if (state === "sent")
     return (
-      <p role="status" className="font-medium text-profit">
+      <p role="status" className="font-medium">
         {t.beta.thanks}
       </p>
     );
@@ -94,7 +94,7 @@ function FeedbackForm({ leakIds }: { leakIds: string[] }) {
         {state === "sending" ? t.beta.sending : t.beta.send}
       </button>
       {state === "failed" && (
-        <p role="alert" className="text-sm text-loss">
+        <p role="alert" className="text-sm font-medium">
           {t.beta.failed}
         </p>
       )}
@@ -127,7 +127,7 @@ function FeatureChips() {
           </button>
         ))}
       </div>
-      <p role="status" className="min-h-6 text-profit">
+      <p role="status" className="min-h-6">
         {picked.size > 0 ? t.beta.featureNoted : ""}
       </p>
     </div>
@@ -156,7 +156,7 @@ function UpdatesForm() {
 
   if (state === "sent")
     return (
-      <p role="status" className="font-medium text-profit">
+      <p role="status" className="font-medium">
         {t.beta.subscribed}
       </p>
     );
@@ -182,7 +182,7 @@ function UpdatesForm() {
         className={`${field} max-w-md`}
       />
       {touched && !valid && contact !== "" && (
-        <p id={`${id}-err`} className="text-sm text-loss">
+        <p id={`${id}-err`} className="text-sm font-medium">
           {t.beta.contactInvalid}
         </p>
       )}
@@ -203,7 +203,7 @@ function UpdatesForm() {
         {state === "sending" ? t.beta.sending : t.beta.subscribe}
       </button>
       {state === "failed" && (
-        <p role="alert" className="text-sm text-loss">
+        <p role="alert" className="text-sm font-medium">
           {t.beta.failed}
         </p>
       )}

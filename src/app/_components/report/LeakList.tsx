@@ -4,7 +4,6 @@ import { useId, useState } from "react";
 import { useI18n, type Lang } from "@/i18n";
 import type { NetRoundTrip } from "@/lib/charges";
 import type { Leak } from "@/lib/leaks";
-import { formatInr } from "@/lib/money";
 import type { KundliReport } from "@/lib/report";
 import { formatDisplayDateTime } from "@/lib/time";
 import { Amount, Section, textLink } from "../ui";
@@ -31,7 +30,7 @@ function LeakRow({
   const width = maxImpact > 0 ? Math.max(1, Math.round((leak.impactPaise / maxImpact) * 100)) : 0;
 
   return (
-    <li className="border-t border-rule py-6 first:border-ink">
+    <li id={`leak-${leak.id}`} className="scroll-mt-6 border-t border-rule py-6 first:border-ink">
       <div className="grid grid-cols-[2.5rem_1fr] gap-x-4 gap-y-3 sm:grid-cols-[3rem_minmax(0,1fr)_minmax(0,14rem)_9rem] sm:items-baseline sm:gap-x-6">
         <span aria-hidden className="font-mono text-sm text-muted">
           {String(rank).padStart(2, "0")}
@@ -47,8 +46,9 @@ function LeakRow({
         <div aria-hidden className="col-start-2 h-2 w-full self-center bg-track sm:col-start-auto">
           <div className="h-2 bg-loss" style={{ width: `${width}%` }} />
         </div>
-        <p className="col-start-2 font-mono text-lg text-loss sm:col-start-auto sm:text-right">
-          <span className="sr-only">{t.leaks.impact}: </span>−{formatInr(leak.impactPaise)}
+        <p className="col-start-2 font-mono text-lg sm:col-start-auto sm:text-right">
+          <span className="sr-only">{t.leaks.impact}: </span>
+          <Amount paise={-leak.impactPaise} />
         </p>
       </div>
 

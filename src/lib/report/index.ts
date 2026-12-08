@@ -17,3 +17,4 @@ export {
   type KundliReport,
   type SlotPoint,
 } from "./generate";
+export { headline, type Headline } from "./headline";

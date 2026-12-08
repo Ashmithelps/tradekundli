@@ -2,8 +2,9 @@
 
 /* "Ledger": light and editorial. Type and thin rules do the work; one loss colour, one profit
    colour, everything else black and greys. Contrast on --paper: ink 17.5:1, muted 6.2:1,
-   loss 6.1:1, profit 4.8:1 (all pass 4.5:1). --faint is 3.2:1, so only for text 24px and up.
-   Profit/loss colour is never the only signal: amounts always carry a +/− sign. */
+   loss 6.1:1, profit 4.8:1 (all pass 4.5:1). --faint 3.2:1, --loss-soft 3.3:1 and
+   --profit-soft 3.3:1 are only for text 24px and up (hero decimals).
+   Colour means the sign of money and nothing else; amounts always carry a +/− sign too. */
 :root {
   --paper: #f6f6f4;
   --ink: #111111;
@@ -13,6 +14,8 @@
   --track: #e4e4df;
   --loss: #b42318;
   --profit: #0a7d4f;
+  --loss-soft: #db6157;
+  --profit-soft: #389870;
 }
 
 @theme inline {
@@ -24,6 +27,8 @@
   --color-track: var(--track);
   --color-loss: var(--loss);
   --color-profit: var(--profit);
+  --color-loss-soft: var(--loss-soft);
+  --color-profit-soft: var(--profit-soft);
 
   --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;

@@ -139,6 +139,21 @@ describe("buildCardData", () => {
     expect(d.punchline).toEqual({ kind: "few", trips: 3, minTrips: 10 });
   });
 
+  it("break-even line: shown with enough trips, hidden when confidence is low", () => {
+    const demo = buildCardData(fixtureReport("demo_month.csv"), { hideAmounts: true });
+    expect(demo.breakeven).not.toBeNull();
+    expect(demo.breakeven!.havePct).toBe(demo.winRatePct);
+    expect(demo.breakeven!.needPct).toBeGreaterThan(demo.breakeven!.havePct);
+    expect(buildCardData(base, { hideAmounts: true }).breakeven).toBeNull();
+  });
+
+  it("tilt level: present with enough after-loss trips, null otherwise", () => {
+    expect(buildCardData(fixtureReport("01_revenge_trader.csv"), { hideAmounts: true }).tilt).toBe(
+      "high",
+    );
+    expect(buildCardData(base, { hideAmounts: true }).tilt).toBeNull();
+  });
+
   it("no habits: clean punchline", () => {
     const d = buildCardData(withLeaks([], { uniqueLeakImpactPaise: 0 }), { hideAmounts: false });
     expect(d.punchline).toEqual({ kind: "clean" });

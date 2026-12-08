@@ -1,4 +1,4 @@
-// Serve a built folder locally (Cloudflare-like routing). Usage: tsx scripts/serve.ts out 4321
+// Serve a built folder locally (static-host routing: /privacy -> privacy.html). Usage: tsx scripts/serve.ts out 4321
 import { join } from "node:path";
 import { serveDir } from "./lib/serve-out";
 

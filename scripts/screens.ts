@@ -1,5 +1,6 @@
 // Screenshots of the built "Ledger" report (out/) at 375px and 1440px, using Playwright.
-// The demo file is saved to docs/screens/ledger/; the small fixture is only checked.
+// The demo file is saved to docs/screens/ledger/ (full page, plus the "What if" section with the
+// suggested rules on); the small fixture is only checked.
 // Fails if the page logs any console error, overflows horizontally or requests another host.
 // Usage: pnpm build && pnpm screens
 import { existsSync, mkdirSync } from "node:fs";
@@ -10,10 +11,11 @@ import { serveDir } from "./lib/serve-out";
 const ROOT = process.cwd();
 const OUT = join(ROOT, "out");
 const SHOTS = join(ROOT, "docs/screens/ledger");
-/** fixture -> save a screenshot? */
-const FIXTURES: [string, boolean][] = [
-  ["demo_month.csv", true],
-  ["nifty_intraday_simple.csv", false],
+/** fixture, what to save: "all" = full page + section shots, "page" = full page only, "none" = check only */
+const FIXTURES: [string, "all" | "page" | "none"][] = [
+  ["demo_month.csv", "all"],
+  ["03_disciplined_trader.csv", "page"], // a profitable file: green hero, profit sentence
+  ["nifty_intraday_simple.csv", "none"],
 ];
 const WIDTHS = [
   { name: "375", width: 375, height: 812 },
@@ -59,10 +61,28 @@ async function main() {
       if (overflow > 0)
         problems.push(`${fixture}@${vp.name}: horizontal overflow of ${overflow}px`);
 
-      if (save) {
+      if (save !== "none") {
         const shot = join(SHOTS, `${fixture.replace(".csv", "")}-${vp.name}.png`);
         await page.screenshot({ path: shot, fullPage: true });
         console.log(`✓ ${shot.replace(ROOT + "/", "")}`);
+      }
+      if (save === "all") {
+        const meter = join(SHOTS, `breakeven-${vp.name}.png`);
+        await page.locator("section#breakeven").screenshot({ path: meter });
+        console.log(`✓ ${meter.replace(ROOT + "/", "")}`);
+
+        const tiltShot = join(SHOTS, `tilt-${vp.name}.png`);
+        const tiltSection = page.locator("section#tilt");
+        await tiltSection.getByRole("button", { name: "Examples dekho" }).click();
+        await tiltSection.screenshot({ path: tiltShot });
+        console.log(`✓ ${tiltShot.replace(ROOT + "/", "")}`);
+
+        const whatIf = page.locator("section#whatif");
+        await whatIf.getByRole("button", { name: "Suggested rules lagao" }).click();
+        await page.waitForTimeout(600); // replay + lazy chart
+        const section = join(SHOTS, `whatif-suggested-${vp.name}.png`);
+        await whatIf.screenshot({ path: section });
+        console.log(`✓ ${section.replace(ROOT + "/", "")}`);
       } else console.log(`✓ ${fixture}@${vp.name} checked`);
       await page.close();
     }

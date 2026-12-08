@@ -52,6 +52,8 @@ export const en: Dict = {
       `${amount} went to ${n} ${n === 1 ? "habit" : "habits"}, led by {a} and {b}.`,
     leadOne: (amount: string, n: number) =>
       `${amount} went to ${n} ${n === 1 ? "habit" : "habits"}, led by {a}.`,
+    profitClean: (pct: number) => `Profitable period. Charges took ${pct}% of your gross profit.`,
+    profitLeak: (amount: string) => `Profitable, but {a} cost you ${amount}.`,
     topLeaksTwo: "Most of the damage came from {a} and {b}.",
     topLeaksOne: "Most of the damage came from {a}.",
     scoreExplain:
@@ -174,6 +176,117 @@ export const en: Dict = {
     file: "File",
   },
 
+  breakeven: {
+    heading: "Break-even meter",
+    below: (need: number, have: number) =>
+      `You need ${need}% wins to break even. You have ${have}%.`,
+    above: (pts: number, need: number, have: number) =>
+      `You're ${pts} ${pts === 1 ? "point" : "points"} above break-even: you need ${need}% wins and have ${have}%.`,
+    at: (pct: number) => `You're right at break-even: you need ${pct}% wins and have ${pct}%.`,
+    belowTag: (pts: number) => `${pts} ${pts === 1 ? "point" : "points"} below`,
+    aboveTag: (pts: number) => `${pts} ${pts === 1 ? "point" : "points"} above`,
+    atTag: "at break-even",
+    needed: (p: number) => `Needed ${p}%`,
+    you: (p: number) => `You ${p}%`,
+    scaleLabel: (need: number, have: number, rel: string) =>
+      `Win rate scale from 0 to 100%. Needed ${need}%, you ${have}%: ${rel}.`,
+    averages: (win: string, loss: string, payoff: string) =>
+      `Average win ${win} vs average loss ${loss} (payoff ${payoff})`,
+    needWin: (amount: string) =>
+      `At your current win rate, your average win would need to be ${amount}.`,
+    basisLabel: "P&L basis",
+    net: "Net",
+    gross: "Gross",
+    basisNote: { net: "After charges.", gross: "Before charges." },
+    lowConfidence: "Needs a bit more data (need 20+ closed trades)",
+    noWins: "No winning trades yet, so there is no break-even win rate to show.",
+    noLosses:
+      "No losing trades: every closed trade made money, so there is nothing to break even against.",
+    empty: "No closed trades with a profit or loss yet.",
+    scratches: (n: number) =>
+      `${n} ${n === 1 ? "trade" : "trades"} closed at exactly ₹0 ${n === 1 ? "is" : "are"} left out.`,
+  },
+
+  tilt: {
+    heading: "Tilt meter",
+    levels: {
+      steady: "Steady",
+      some: "Some tilt",
+      high: "High tilt",
+      not_enough_data: "Not enough data",
+    },
+    answer: (ratio: string, gap: string) =>
+      `After a loss you trade ${ratio}× bigger, and come back in ${gap}.`,
+    steady: "You stay steady after losses.",
+    minutes: (n: number) => `${n} ${n === 1 ? "minute" : "minutes"}`,
+    notEnough: (after: number, base: number, min: number) =>
+      `Not enough to judge yet: ${after} trades came right after a loss and ${base} didn't. We need at least ${min} of each.`,
+    normal: "Normal trade",
+    afterLoss: "After a loss",
+    barValue: (amount: string, n: number) =>
+      `${amount} median · ${n} ${n === 1 ? "trade" : "trades"}`,
+    barsAria: (normal: string, after: string) =>
+      `Median trade size: normal ${normal}, after a loss ${after}`,
+    sizeNote: "Size = premium paid to open the trade (options only).",
+    timeTitle: "Time to next trade",
+    winTitle: "Win rate",
+    vs: (after: string, normal: string) => `${after} after a loss vs ${normal} normally`,
+    netTitle: "Net P&L of after-loss trades",
+    none: "—",
+    showExamples: "See examples",
+    hideExamples: "Hide examples",
+    exampleSize: (size: string, ratio: string) => `${size} · ${ratio}× your normal`,
+    samePattern: (n: number) => `Same pattern as leak #${n}`,
+    futures: (n: number) =>
+      `${n} futures ${n === 1 ? "trade is" : "trades are"} left out of the size comparison: lot sizes aren't known, and a future's value can't be compared with option premium.`,
+  },
+
+  whatIf: {
+    heading: "What if you had rules?",
+    subheading:
+      "Turn on a rule and see what your own trades would have made. We only remove trades you took; nothing is invented and no market data is used.",
+    rulesLabel: "Rules",
+    rules: {
+      dailyLossCapPaise: { pre: "Stop for the day after a loss of ₹", post: "" },
+      maxTradesPerDay: { pre: "At most", post: "trades a day" },
+      noNewTradesAfter: { pre: "No new trades after", post: "" },
+      minOptionPremiumPaise: { pre: "Skip option buys under ₹", post: "premium" },
+      skipExpiryDayLongOptions: { pre: "Skip option buys on their expiry day", post: "" },
+      cooldownAfterLossMin: { pre: "Wait", post: "min after a losing trade" },
+    },
+    ruleNames: {
+      dailyLossCapPaise: "Daily loss cap",
+      maxTradesPerDay: "Max trades a day",
+      noNewTradesAfter: "No new trades after",
+      minOptionPremiumPaise: "Minimum option premium",
+      skipExpiryDayLongOptions: "No expiry-day option buys",
+      cooldownAfterLossMin: "Cooldown after a loss",
+    },
+    invalid: "Enter a valid value; this rule is off until then.",
+    invalidTime: "Enter a time between 09:15 and 15:30; this rule is off until then.",
+    suggested: "Use suggested rules",
+    noSuggestions: "No suggested rules: none of the leaks they fix showed up.",
+    reset: "Reset",
+    actual: "Actual",
+    withRules: "With your rules",
+    off: "Turn on a rule to replay your trades with it.",
+    same: "Same result: these rules don't skip any of your trades.",
+    more: (amount: string) => `You would have kept ${amount} more.`,
+    less: (amount: string) =>
+      `You would have ended ${amount} lower. These rules would have cost you money.`,
+    kept: "Trades kept",
+    skipped: "skipped",
+    winRate: "Win rate",
+    drawdown: "Max drawdown",
+    chartLabel: "Running net P&L, actual vs with your rules",
+    honesty:
+      "Rules picked after seeing your results always look good. Test them on your next month.",
+    showSkipped: (n: number) => `Which trades were skipped? (${n})`,
+    hideSkipped: "Hide skipped trades",
+    groupTotal: (n: number, amount: string) =>
+      `${n} ${n === 1 ? "trade" : "trades"} · net ${amount}`,
+  },
+
   footer: {
     privacy: "Your trades never leave your phone/laptop. No server, no login.",
     disclaimer: "Not investment advice. Only an analysis of your past trades.",
@@ -220,6 +333,10 @@ export const en: Dict = {
       `${n} bad ${n === 1 ? "habit" : "habits"} showed up in ${pct}% of trades.`,
     punchClean: "No big bad habits. Solid discipline!",
     punchFew: (n: number) => `Only ${n} round trips so far. Full kundli soon!`,
+    breakeven: (need: number, have: number) => `Needs ${need}% · Has ${have}%`,
+    breakevenLabel: "Break-even",
+    tilt: (level: string) => `Tilt: ${level}`,
+    tiltLevels: { steady: "Steady", some: "Some", high: "High" },
     lowConfidence: "low data",
     badges: {
       leak: {

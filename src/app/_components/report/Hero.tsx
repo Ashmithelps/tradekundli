@@ -3,9 +3,9 @@
 import { Fragment } from "react";
 import { useI18n, type Lang } from "@/i18n";
 import type { Leak } from "@/lib/leaks";
-import { formatInr, formatSignedInr } from "@/lib/money";
-import type { KundliReport } from "@/lib/report";
-import { splitDecimals } from "../ui";
+import { formatInr } from "@/lib/money";
+import { headline, type KundliReport } from "@/lib/report";
+import { HeroAmount } from "../ui";
 
 /** English titles read mid-sentence in lower case ("revenge trading"); acronyms stay. */
 function nameOf(leak: Leak, lang: Lang): string {
@@ -14,7 +14,8 @@ function nameOf(leak: Leak, lang: Lang): string {
   return s[0]!.toLowerCase() + s.slice(1);
 }
 
-/** Fills {a}/{b} with leak names in the loss colour and sets the amount in medium weight. */
+/** Fills {a}/{b} with leak names and sets names and the amount in medium weight (no colour:
+ * colour is reserved for the sign of money). */
 function Sentence({
   template,
   a,
@@ -31,7 +32,7 @@ function Sentence({
     <>
       {parts.map((p, i) =>
         p === "{a}" || p === "{b}" ? (
-          <span key={i} className="text-loss">
+          <span key={i} className="font-medium">
             {p === "{a}" ? a : b}
           </span>
         ) : amount && p === amount ? (
@@ -73,40 +74,61 @@ function ScoreBlock({ score }: { score: number | null }) {
 
 export function Hero({ report }: { report: KundliReport }) {
   const { t, lang } = useI18n();
-  const { stats } = report;
-  const habits = report.leaks.filter((l) => l.evidence.length > 0);
-  const [whole, decimals] = splitDecimals(formatSignedInr(stats.netPnlPaise));
+  const h = headline(report);
 
   let sentence: React.ReactNode;
-  if (!report.hasEnoughTripsForLeaks)
-    sentence = t.hero.fewTripsLine(stats.totalTrips, report.minTripsForLeaks);
-  else if (report.uniqueLeakImpactPaise > 0 && habits.length > 0) {
-    const amount = formatInr(report.uniqueLeakImpactPaise);
-    const [first, second] = habits;
-    sentence =
-      second !== undefined ? (
-        <Sentence
-          template={t.hero.leadTwo(amount, habits.length)}
-          a={nameOf(first!, lang)}
-          b={nameOf(second, lang)}
-          amount={amount}
-        />
-      ) : (
-        <Sentence
-          template={t.hero.leadOne(amount, habits.length)}
-          a={nameOf(first!, lang)}
-          amount={amount}
-        />
+  switch (h.kind) {
+    case "few":
+      sentence = t.hero.fewTripsLine(h.trips, h.minTrips);
+      break;
+    case "lossHabits": {
+      const amount = formatInr(h.amountPaise);
+      const [first, second] = h.names;
+      sentence =
+        second !== undefined ? (
+          <Sentence
+            template={t.hero.leadTwo(amount, h.habits)}
+            a={nameOf(first!, lang)}
+            b={nameOf(second, lang)}
+            amount={amount}
+          />
+        ) : (
+          <Sentence
+            template={t.hero.leadOne(amount, h.habits)}
+            a={nameOf(first!, lang)}
+            amount={amount}
+          />
+        );
+      break;
+    }
+    case "lossLeaks": {
+      const [first, second] = h.names;
+      sentence =
+        second !== undefined ? (
+          <Sentence
+            template={t.hero.topLeaksTwo}
+            a={nameOf(first!, lang)}
+            b={nameOf(second, lang)}
+          />
+        ) : (
+          <Sentence template={t.hero.topLeaksOne} a={nameOf(first!, lang)} />
+        );
+      break;
+    }
+    case "lossClean":
+      sentence = t.hero.noLeakLine;
+      break;
+    case "profitClean":
+      sentence = t.hero.profitClean(h.chargesPctOfGross);
+      break;
+    case "profitLeak": {
+      const amount = formatInr(h.impactPaise);
+      sentence = (
+        <Sentence template={t.hero.profitLeak(amount)} a={nameOf(h.leak, lang)} amount={amount} />
       );
-  } else if (report.leaks.length > 0) {
-    const [first, second] = report.leaks;
-    sentence =
-      second !== undefined ? (
-        <Sentence template={t.hero.topLeaksTwo} a={nameOf(first!, lang)} b={nameOf(second, lang)} />
-      ) : (
-        <Sentence template={t.hero.topLeaksOne} a={nameOf(first!, lang)} />
-      );
-  } else sentence = t.hero.noLeakLine;
+      break;
+    }
+  }
 
   return (
     <section
@@ -118,8 +140,7 @@ export function Hero({ report }: { report: KundliReport }) {
           {t.hero.netLabel} · {t.hero.afterCharges}
         </p>
         <p className="title-hero break-words">
-          {whole}
-          <span className="text-faint">{decimals}</span>
+          <HeroAmount paise={report.stats.netPnlPaise} />
         </p>
         <p className="max-w-2xl text-xl leading-snug sm:text-2xl">{sentence}</p>
       </div>

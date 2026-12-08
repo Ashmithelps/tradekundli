@@ -1,3 +1,4 @@
+import { breakeven, pctRounded, tilt, type TiltLevel } from "../metrics";
 import type { KundliReport } from "../report";
 import { selectBadges, type Badge } from "./badges";
 
@@ -35,6 +36,10 @@ export type CardData = {
   netPnlPaise: number | null;
   badges: CardBadge[];
   punchline: Punchline;
+  /** Break-even meter on net P&L ("Needs 54% · Has 41%"); null when it can't be shown confidently */
+  breakeven: { needPct: number; havePct: number } | null;
+  /** Tilt meter level ("Tilt: High"); null when there isn't enough data */
+  tilt: Exclude<TiltLevel, "not_enough_data"> | null;
 };
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -77,6 +82,9 @@ export function buildCardData(report: KundliReport, opts: { hideAmounts: boolean
     };
   else punchline = { kind: "clean" };
 
+  const be = breakeven(report.roundTrips, "net");
+  const tiltLevel = tilt(report.roundTrips).level;
+
   return {
     hideAmounts,
     period: report.period ? formatPeriodMonths(report.period.from, report.period.to) : null,
@@ -87,5 +95,10 @@ export function buildCardData(report: KundliReport, opts: { hideAmounts: boolean
     netPnlPaise: hideAmounts ? null : stats.netPnlPaise,
     badges,
     punchline,
+    breakeven:
+      be.breakevenWinRate !== null && be.confidence === "high"
+        ? { needPct: pctRounded(be.breakevenWinRate), havePct: pctRounded(be.winRate) }
+        : null,
+    tilt: tiltLevel === "not_enough_data" ? null : tiltLevel,
   };
 }

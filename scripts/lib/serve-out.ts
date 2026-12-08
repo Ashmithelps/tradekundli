@@ -22,7 +22,7 @@ export function serveDir(OUT: string, port = 0): Promise<{ url: string; close: (
     let p = decodeURIComponent((req.url ?? "/").split("?")[0]!);
     if (p.endsWith("/")) p += "index.html";
     let file = join(OUT, p);
-    // Like Cloudflare Pages: /privacy -> privacy.html (even though out/privacy/ is also a folder).
+    // Like the static host (Vercel): /privacy -> privacy.html (even though out/privacy/ is also a folder).
     if ((!existsSync(file) || statSync(file).isDirectory()) && existsSync(`${file}.html`))
       file = `${file}.html`;
     else if (

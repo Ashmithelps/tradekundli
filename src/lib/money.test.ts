@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { formatInr, formatInrCompact, formatSignedInr, parseRupeesToPaise } from "./money";
+import {
+  formatInr,
+  formatInrCompact,
+  formatInrWhole,
+  formatSignedInr,
+  moneyTone,
+  parseRupeesToPaise,
+} from "./money";
 
 describe("parseRupeesToPaise", () => {
   it("converts exactly, without float drift", () => {
@@ -51,5 +58,26 @@ describe("formatInrCompact", () => {
     expect(formatInrCompact(-12000000)).toBe("−₹1.2L");
     expect(formatInrCompact(3_40_00_00_000)).toBe("₹3.4Cr");
     expect(formatInrCompact(0)).toBe("₹0");
+  });
+});
+
+describe("formatInrWhole", () => {
+  it("rounds to whole rupees with Indian grouping", () => {
+    expect(formatInrWhole(296998)).toBe("₹2,970");
+    expect(formatInrWhole(345357)).toBe("₹3,454");
+    expect(formatInrWhole(12345650)).toBe("₹1,23,457");
+    expect(formatInrWhole(-34550)).toBe("−₹346");
+    expect(formatInrWhole(0)).toBe("₹0");
+    expect(formatInrWhole(49)).toBe("₹0");
+  });
+});
+
+describe("moneyTone", () => {
+  it("profit, loss, neutral", () => {
+    expect(moneyTone(1)).toBe("profit");
+    expect(moneyTone(123456)).toBe("profit");
+    expect(moneyTone(-1)).toBe("loss");
+    expect(moneyTone(0)).toBe("neutral");
+    expect(moneyTone(-0)).toBe("neutral");
   });
 });

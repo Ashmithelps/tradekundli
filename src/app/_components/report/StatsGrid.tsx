@@ -55,7 +55,7 @@ export function StatsGrid({ report }: { report: KundliReport }) {
           />
         </Stat>
         <Stat label={t.stats.maxDrawdown}>
-          <span className="text-loss">−{formatInr(s.maxDrawdownPaise)}</span>
+          <Amount paise={-s.maxDrawdownPaise} />
         </Stat>
         <Stat label={t.stats.charges}>{formatInr(report.charges.total)}</Stat>
         <Stat
