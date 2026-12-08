@@ -2,6 +2,7 @@
 
 import { useI18n } from "@/i18n";
 import { DEMO_PREVIEW_PATH } from "@/lib/demo";
+import { ProSection } from "./pro/ProSection";
 import { textLink } from "./ui";
 import { UploadZone } from "./UploadZone";
 
@@ -25,6 +26,7 @@ export function Landing({ onFile, onDemo }: { onFile: (f: File) => void; onDemo:
               {t.landing.demo} <span aria-hidden>→</span>
             </button>
           </p>
+          <ProSection collapsible />
         </div>
 
         <aside className="flex flex-col gap-4 sm:col-span-4 sm:border-l sm:border-rule sm:pl-6">

@@ -31,6 +31,7 @@ const ALLOWED_EVENTS: Record<string, Record<string, RegExp>> = {
   card_generated: { size: /^(portrait|story)$/, amounts: /^(hidden|shown)$/ },
   card_shared: {},
   language_toggled: { to: /^(hi|en)$/ },
+  pro_interest: { lang: /^(hi|en)$/ },
 };
 
 /** Every identifying value in a tradebook CSV: symbols, ids, prices (as written and in paise), times. */
@@ -179,6 +180,12 @@ test("full demo-month flow sends no trade data anywhere", async ({ page, baseURL
   await beta.getByRole("button", { name: "Update bhejo", exact: true }).click();
   await expect(beta.getByText("Ho gaya! Updates aate rahenge.")).toBeVisible();
 
+  // Pro interest: a double-click must still send only once, and only { type, ref, lang, ts }.
+  const pro = page.locator("section#pro");
+  await pro.scrollIntoViewIfNeeded();
+  await pro.getByRole("button", { name: "Main interested hoon" }).dblclick();
+  await expect(pro.getByRole("status").filter({ hasText: "✓ Aap list mein ho" })).toBeVisible();
+
   await page.getByRole("button", { name: "English" }).click();
   await expect(page.getByRole("heading", { name: "Where it leaked" })).toBeVisible();
   await page.waitForTimeout(1500); // let keepalive beacons go out
@@ -203,9 +210,24 @@ test("full demo-month flow sends no trade data anywhere", async ({ page, baseURL
   ]);
   expect(events.find((e) => e.name === "updates_signup")!.props.channel).toBe("email");
 
-  // Form backend got exactly two submissions with exactly the agreed fields.
-  expect(forms).toHaveLength(2);
-  const [feedback, updates] = forms as [Record<string, unknown>, Record<string, unknown>];
+  // Form backend got exactly three submissions with exactly the agreed fields.
+  expect(forms).toHaveLength(3);
+  const [feedback, updates, proInterest] = forms as [
+    Record<string, unknown>,
+    Record<string, unknown>,
+    Record<string, unknown>,
+  ];
+  expect(Object.keys(proInterest).sort()).toEqual(["lang", "ref", "ts", "type"]);
+  expect(proInterest).toMatchObject({ type: "pro_interest", lang: "hi", ref: "tg_group1" });
+  expect(Number.isNaN(Date.parse(String(proInterest.ts)))).toBe(false);
+  expect(events.filter((e) => e.name === "pro_interest")).toEqual([
+    {
+      name: "pro_interest",
+      domain: expect.any(String),
+      url: expect.any(String),
+      props: { lang: "hi", ref: "tg_group1" },
+    },
+  ]);
   expect(Object.keys(feedback).sort()).toEqual(["form", "lang", "leaks", "rating", "ref", "text"]);
   expect(feedback).toMatchObject({
     form: "feedback",

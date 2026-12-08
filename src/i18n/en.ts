@@ -241,6 +241,38 @@ export const en: Dict = {
       `${n} futures ${n === 1 ? "trade is" : "trades are"} left out of the size comparison: lot sizes aren't known, and a future's value can't be compared with option premium.`,
   },
 
+  pro: {
+    eyebrow: "Plans",
+    title: "Free today. Pro soon.",
+    tableLabel: "Free and Pro features",
+    featureCol: "Feature",
+    free: "Free",
+    freeSub: "₹0, always",
+    pro: "Pro",
+    proSub: "Price · soon",
+    features: {
+      leak_report: "Leak report",
+      what_if: "What-if simulator",
+      meters: "Break-even and tilt meters",
+      share_card: "Share card",
+      rule_tracker: "Monthly rule tracker",
+      history: "Month vs month history",
+      loss_alerts: "Live loss-limit alerts",
+      weekly_review: "Hinglish weekly review",
+      multi_account: "Multiple broker accounts",
+      pdf_export: "PDF report export",
+    },
+    included: "Included",
+    notIncluded: "Not included",
+    footnote: "Free features stay free when Pro launches.",
+    usingIt: "You're using it",
+    interested: "I'm interested",
+    onList: "✓ You're on the list",
+    note: "Interest only: there is nothing to buy, no payment and no login. Tapping sends only your language and the link you came from, never your trades.",
+    collapsed: "Pro coming soon · see what's planned",
+    headerLink: "Pro",
+  },
+
   whatIf: {
     heading: "What if you had rules?",
     subheading:
@@ -447,12 +479,13 @@ export const en: Dict = {
       feedback_submitted: "Feedback was given, rating only (yes / partly / wrong)",
       feature_requested: "A feature chip was tapped, feature name only",
       updates_signup: "Someone signed up for updates, channel only (email or whatsapp)",
+      pro_interest: 'Someone tapped "I\'m interested" on the Pro plans, language only',
     },
     refNote:
       "Each event carries only a 'ref' code (the link you came from, e.g. ?ref=reel_12), so we can see which channel works. It lives only in this browser tab's session.",
     formsTitle: "Feedback and updates",
     formsBody:
-      "The feedback box under the report is optional. If you send it, only your rating, your own text and the names of the leaks shown (like revenge) go to a Formspree form; no amounts, symbols or trades. A number/email given in 'Send me updates' is saved in a separate request, only with your consent, and is never linked to trade data. To be removed, just reply to any update.",
+      "The feedback box under the report is optional. If you send it, only your rating, your own text and the names of the leaks shown (like revenge) go to a Formspree form; no amounts, symbols or trades. A number/email given in 'Send me updates' is saved in a separate request, only with your consent, and is never linked to trade data. To be removed, just reply to any update. Tapping \"I'm interested\" on the Pro plans sends only the type (pro_interest), the link you came from, your language and the time to the same form service; there is no payment and nothing to buy.",
     analyticsOff:
       "Autocapture, session recording and person profiles are off. The site works fully even if analytics is blocked.",
   },

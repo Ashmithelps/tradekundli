@@ -19,7 +19,9 @@ export type AnalyticsEvent =
   | { name: "feedback_submitted"; props: { rating: Rating } }
   | { name: "feature_requested"; props: { feature: FeatureChip } }
   /** Channel only; the contact itself goes to the form backend, never to analytics. */
-  | { name: "updates_signup"; props: { channel: "email" | "whatsapp" } };
+  | { name: "updates_signup"; props: { channel: "email" | "whatsapp" } }
+  /** "Main interested hoon" on the Pro plans table: UI language only. */
+  | { name: "pro_interest"; props: { lang: "hi" | "en" } };
 
 export const EVENT_NAMES = [
   "pageview",
@@ -32,6 +34,7 @@ export const EVENT_NAMES = [
   "feedback_submitted",
   "feature_requested",
   "updates_signup",
+  "pro_interest",
 ] as const satisfies readonly AnalyticsEvent["name"][];
 
 /** Round-trip count as a coarse bucket, so the exact number is never sent. */

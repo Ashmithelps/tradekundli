@@ -10,6 +10,7 @@ import type { KundliReport } from "@/lib/report";
 import type { ParseError } from "@/lib/types";
 import { ShareCard } from "../card/ShareCard";
 import { BetaFeedback } from "../beta/BetaFeedback";
+import { ProSection } from "../pro/ProSection";
 import { SignedText } from "../ui";
 import { BreakevenMeter } from "./BreakevenMeter";
 import { Hero } from "./Hero";
@@ -79,6 +80,7 @@ export function Report({
       <IssuesList issues={issues} />
       <BetaFeedback report={report} />
       <WorkingLine report={report} />
+      <ProSection />
     </div>
   );
 }

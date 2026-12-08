@@ -70,3 +70,11 @@ Collected per milestone instead of being checked one by one.
 - Click "Leak #N wala hi pattern": it should scroll to the revenge leak row.
 - Futures size: the app has no lot-size table, so futures are always left out of the size comparison (footnote shown when a file has futures). Decide if you want a dated lot-size table later.
 - Share cards in `docs/cards/` now show "Tilt: …" next to the break-even line.
+
+## M14: Free vs Pro (interest test)
+
+- Look at `docs/screens/pro/pro-375.png` and `pro-1440.png`; read the Hinglish and English copy (title, rows, note).
+- Upload page: "Pro jaldi aa raha hai · dekho kya plan hai" opens the table; the header "Pro" link opens and scrolls to it, also from /privacy (goes to `/#pro`).
+- Click "Main interested hoon", reload: the "✓ Aap list mein ho" stays (localStorage `tk_pro_interest`). Clear site data to see the button again.
+- With Formspree set: one submission with only type/ref/lang/ts; in Plausible add `pro_interest` as a goal (custom property `lang`).
+- The "—" marks use --faint on the Pro tint/paper (2.96:1 / 3.21:1): below 3:1 on the tint, but each has the text "Not included" for screen readers. Decide if you want them darker.

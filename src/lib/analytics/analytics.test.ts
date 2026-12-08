@@ -69,6 +69,7 @@ describe("buildPayload", () => {
         "report_viewed",
         "upload_failed",
         "upload_started",
+        "pro_interest",
       ].sort(),
     );
   });

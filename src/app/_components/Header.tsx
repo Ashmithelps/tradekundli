@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useI18n } from "@/i18n";
 import { track } from "@/lib/analytics";
-import { btn } from "./ui";
+import { goToPro } from "./pro/ProSection";
+import { btn, textLink } from "./ui";
 
 /** File details shown under the wordmark once a report is open. */
 export type FileInfo = { fileName: string; period: string | null; trips: number };
@@ -37,6 +38,15 @@ export function Header({
         )}
       </div>
       <div className="flex flex-wrap items-center gap-2">
+        <Link
+          href="/#pro"
+          onClick={(e) => {
+            if (goToPro()) e.preventDefault();
+          }}
+          className={`${textLink} px-2`}
+        >
+          {t.pro.headerLink}
+        </Link>
         <button
           type="button"
           title={t.header.switchTo}

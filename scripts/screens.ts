@@ -11,6 +11,7 @@ import { serveDir } from "./lib/serve-out";
 const ROOT = process.cwd();
 const OUT = join(ROOT, "out");
 const SHOTS = join(ROOT, "docs/screens/ledger");
+const PRO_SHOTS = join(ROOT, "docs/screens/pro");
 /** fixture, what to save: "all" = full page + section shots, "page" = full page only, "none" = check only */
 const FIXTURES: [string, "all" | "page" | "none"][] = [
   ["demo_month.csv", "all"],
@@ -76,6 +77,11 @@ async function main() {
         await tiltSection.getByRole("button", { name: "Examples dekho" }).click();
         await tiltSection.screenshot({ path: tiltShot });
         console.log(`✓ ${tiltShot.replace(ROOT + "/", "")}`);
+
+        mkdirSync(PRO_SHOTS, { recursive: true });
+        const proShot = join(PRO_SHOTS, `pro-${vp.name}.png`);
+        await page.locator("section#pro").screenshot({ path: proShot });
+        console.log(`✓ ${proShot.replace(ROOT + "/", "")}`);
 
         const whatIf = page.locator("section#whatif");
         await whatIf.getByRole("button", { name: "Suggested rules lagao" }).click();

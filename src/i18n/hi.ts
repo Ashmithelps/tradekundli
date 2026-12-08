@@ -245,6 +245,38 @@ export const hi = {
       `${n} futures trades size comparison mein nahi gine: lot size pata nahi, aur future ki value option premium se compare nahi hoti.`,
   },
 
+  pro: {
+    eyebrow: "Plans",
+    title: "Aaj free. Pro jaldi.",
+    tableLabel: "Free aur Pro features",
+    featureCol: "Feature",
+    free: "Free",
+    freeSub: "₹0, hamesha",
+    pro: "Pro",
+    proSub: "Price · jaldi",
+    features: {
+      leak_report: "Leak report",
+      what_if: "What-if simulator",
+      meters: "Break-even aur tilt meter",
+      share_card: "Share card",
+      rule_tracker: "Monthly rule tracker",
+      history: "Mahine vs mahine history",
+      loss_alerts: "Live loss-limit alerts",
+      weekly_review: "Hinglish weekly review",
+      multi_account: "Kai broker accounts",
+      pdf_export: "PDF report export",
+    },
+    included: "Included",
+    notIncluded: "Included nahi",
+    footnote: "Pro aane par bhi free features free hi rahenge.",
+    usingIt: "Aap use kar rahe ho",
+    interested: "Main interested hoon",
+    onList: "✓ Aap list mein ho",
+    note: "Sirf interest: abhi kuch kharidna nahi, koi payment nahi, koi login nahi. Tap karne par sirf aapki bhasha aur jis link se aaye wo jaata hai, trades kabhi nahi.",
+    collapsed: "Pro jaldi aa raha hai · dekho kya plan hai",
+    headerLink: "Pro",
+  },
+
   whatIf: {
     heading: "Agar rules hote toh?",
     subheading:
@@ -452,12 +484,13 @@ export const hi = {
       feedback_submitted: "Feedback diya, sirf rating (haan / thoda / galat)",
       feature_requested: "Feature chip tap kiya, sirf feature ka naam",
       updates_signup: "Updates ke liye sign up, sirf channel (email ya whatsapp)",
+      pro_interest: 'Pro plans par "Main interested hoon" tap kiya, sirf bhasha',
     },
     refNote:
       "Har event ke saath sirf 'ref' code jaata hai (jis link se aap aaye, jaise ?ref=reel_12), taaki pata chale kaunsa channel kaam karta hai. Ye is browser tab ke session mein hi rehta hai.",
     formsTitle: "Feedback aur updates",
     formsBody:
-      "Report ke neeche ka feedback box optional hai. Bhejne par sirf aapki rating, aapka likha text aur dikhe hue leaks ke naam (jaise revenge) Formspree form par jaate hain; koi amount, symbol ya trade nahi. 'Mujhe update bhejo' mein diya number/email alag request mein, aapki ijaazat ke saath hi save hota hai, aur kabhi trade data ke saath nahi joda jaata. Hatwana ho toh update message ka reply karke bol do.",
+      "Report ke neeche ka feedback box optional hai. Bhejne par sirf aapki rating, aapka likha text aur dikhe hue leaks ke naam (jaise revenge) Formspree form par jaate hain; koi amount, symbol ya trade nahi. 'Mujhe update bhejo' mein diya number/email alag request mein, aapki ijaazat ke saath hi save hota hai, aur kabhi trade data ke saath nahi joda jaata. Hatwana ho toh update message ka reply karke bol do. Pro plans par \"Main interested hoon\" tap karne par sirf type (pro_interest), jis link se aaye, aapki bhasha aur time usi form service ko jaata hai; koi payment nahi, kuch kharidna nahi.",
     analyticsOff:
       "Autocapture, session recording aur person profiles band hain. Analytics na chale tab bhi site poori chalti hai.",
   },
