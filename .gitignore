@@ -1,0 +1,30 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# testing
+coverage/
+
+# env
+.env*
+!.env.example
+
+# misc
+.DS_Store
+*.log
+
+# REAL trader files: never commit these.
+fixtures/real/
+# Anonymised copies are derived from real files; keep local until reviewed.
+fixtures/anon/
+
+# e2e build and reports
+out-e2e/
+test-results/
+playwright-report/

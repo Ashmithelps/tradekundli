@@ -1,0 +1,3 @@
+symbol,isin,trade_date,exchange,segment,series,trade_type,auction,quantity,price,trade_id,order_id,order_execution_time,expiry_date
+NIFTY25D0926500CE,,2025-12-08,NFO,FO,,sell,false,75.000000,40.00,SYN-T-0301,SYN-O-0301,2025-12-08T10:02:11,2025-12-09
+NIFTY25D0925800PE,,2025-12-09,NFO,FO,,buy,false,75.000000,12.30,SYN-T-0302,SYN-O-0302,2025-12-09T13:05:40,2025-12-09

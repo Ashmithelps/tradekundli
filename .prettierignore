@@ -1,0 +1,11 @@
+.next
+out
+node_modules
+pnpm-lock.yaml
+fixtures
+coverage
+out-e2e
+test-results
+playwright-report
+docs/lighthouse.html
+public/demo

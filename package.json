@@ -1,0 +1,49 @@
+{
+  "name": "tradekundli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && tsx scripts/postbuild-csp.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "anonymise": "tsx scripts/anonymise.ts",
+    "inspect": "tsx scripts/inspect.ts",
+    "screens": "tsx scripts/screens.ts",
+    "demo-fixture": "tsx scripts/make-demo-fixture.ts",
+    "cards": "tsx scripts/cards.ts",
+    "test:e2e": "NEXT_PUBLIC_PLAUSIBLE_DOMAIN=e2e.tradekundli.test NEXT_PUBLIC_FEEDBACK_ENDPOINT=https://formspree.io/f/e2etest next build && NEXT_PUBLIC_PLAUSIBLE_DOMAIN=e2e.tradekundli.test NEXT_PUBLIC_FEEDBACK_ENDPOINT=https://formspree.io/f/e2etest tsx scripts/postbuild-csp.ts && rm -rf out-e2e && mv out out-e2e && playwright test",
+    "lighthouse": "tsx scripts/lighthouse.ts"
+  },
+  "dependencies": {
+    "html-to-image": "^1.11.13",
+    "next": "^16.5.0",
+    "papaparse": "^5.7.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/papaparse": "^5.5.2",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "chrome-launcher": "^1.2.3",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.0",
+    "eslint-config-prettier": "^10.1.9",
+    "lighthouse": "^13.7.0",
+    "playwright": "^1.65.2",
+    "postcss": "^8.5.34",
+    "prettier": "^3.10.2",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

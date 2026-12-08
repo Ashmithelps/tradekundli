@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/* "Ledger": light and editorial. Type and thin rules do the work; one loss colour, one profit
+   colour, everything else black and greys. Contrast on --paper: ink 17.5:1, muted 6.2:1,
+   loss 6.1:1, profit 4.8:1 (all pass 4.5:1). --faint is 3.2:1, so only for text 24px and up.
+   Profit/loss colour is never the only signal: amounts always carry a +/− sign. */
+:root {
+  --paper: #f6f6f4;
+  --ink: #111111;
+  --muted: #5c5c58;
+  --faint: #8a8a84;
+  --rule: #d4d4cf;
+  --track: #e4e4df;
+  --loss: #b42318;
+  --profit: #0a7d4f;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-rule: var(--rule);
+  --color-track: var(--track);
+  --color-loss: var(--loss);
+  --color-profit: var(--profit);
+
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  /* Every number lines up. */
+  font-variant-numeric: tabular-nums;
+}
+
+/* Type scale. */
+@utility eyebrow {
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+@utility title-hero {
+  font-size: 56px;
+  line-height: 0.95;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  @media (width >= 40rem) {
+    font-size: 100px;
+  }
+}
+@utility title-section {
+  font-size: 24px;
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  @media (width >= 40rem) {
+    font-size: 32px;
+  }
+}
+@utility title-sub {
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+@utility title-row {
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 500;
+}
+
+/* Calm interactions: 150ms opacity/colour only. */
+@utility tx {
+  transition-property: color, background-color, border-color, opacity, text-decoration-color;
+  transition-duration: 150ms;
+  transition-timing-function: linear;
+}
+
+/* Visible keyboard focus on everything clickable. */
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
